@@ -2,8 +2,8 @@ from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 import torch
 
 def load_ocr_model():
-    processor = TrOCRProcessor.from_pretrained('microsoft/trocr-large-handwritten')
-    model = VisionEncoderDecoderModel.from_pretrained('microsoft/trocr-large-handwritten')
+    processor = TrOCRProcessor.from_pretrained('microsoft/trocr-small-handwritten')
+    model = VisionEncoderDecoderModel.from_pretrained('microsoft/trocr-small-handwritten')
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
     return processor, model, device
